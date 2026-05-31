@@ -1,5 +1,5 @@
 import { type Page } from '@playwright/test';
-import { FUNDS, filterFunds } from './fixtures/funds';
+import { FUNDS, MANY_FUNDS, filterFunds } from './fixtures/funds';
 import { expect, installFundsRoute, test } from './fixtures/test';
 
 function controls(page: Page) {
@@ -242,6 +242,17 @@ test('11. Tab moves focus out of the combobox, never into a result option', asyn
   await input.press('Tab');
   await expect(input).not.toBeFocused();
   await expect(focusedOption).toHaveCount(0);
+});
+
+test('caps results at the limit and shows the truncation footer', async ({ page }) => {
+  await page.unroute('**/api/v1/funds*');
+  await installFundsRoute(page, { funds: MANY_FUNDS });
+
+  const { input, options } = controls(page);
+  await input.fill('at');
+
+  await expect(options).toHaveCount(50);
+  await expect(page.getByText(/Showing first 50 of 60 matches/i)).toBeVisible();
 });
 
 test('shows the empty-state message when nothing matches', async ({ page }) => {

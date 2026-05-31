@@ -206,6 +206,13 @@ input {
   padding: 18px 4px;
 }
 
+.fund-search__footer {
+  color: var(--secondary-text);
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 12px 4px 0;
+}
+
 @media (max-width: 760px) {
   .demo-shell {
     align-items: flex-start;

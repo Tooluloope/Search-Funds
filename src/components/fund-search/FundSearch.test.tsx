@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { EMPTY_FUNDS, OTC_B_FUNDS, OTC_FUNDS } from './__fixtures__/funds';
+import { EMPTY_FUNDS, MANY_FUNDS, OTC_B_FUNDS, OTC_FUNDS } from './__fixtures__/funds';
+import { RESULT_LIMIT } from './constants';
 import {
   deferred,
   flushSearch,
@@ -357,6 +358,26 @@ describe('FundSearch (component + useFundAutocomplete)', () => {
 
     expect(input).toHaveValue(OTC_FUNDS[1].name);
     expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('caps rendered options at RESULT_LIMIT and shows a truncation footer', async () => {
+    fetchMock.mockResolvedValue(jsonResponse(MANY_FUNDS));
+
+    const { input } = renderFundSearch();
+    setValue(input, 'at');
+    await flushSearch();
+
+    expect(screen.getAllByRole('option')).toHaveLength(RESULT_LIMIT);
+    expect(screen.getByText(/Showing first 50 of 60 matches/i)).toBeInTheDocument();
+  });
+
+  it('does not show the truncation footer when results fit within the cap', async () => {
+    const { input } = renderFundSearch();
+    setValue(input, 'otc');
+    await flushSearch();
+
+    expect(screen.getAllByRole('option')).toHaveLength(OTC_FUNDS.length);
+    expect(screen.queryByText(/Showing first/i)).toBeNull();
   });
 
   it('selects the first option on Enter when results exist but no active row is set', async () => {

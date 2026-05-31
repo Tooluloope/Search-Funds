@@ -24,3 +24,11 @@ export const OTC_B_FUNDS: Fund[] = [
 ];
 
 export const EMPTY_FUNDS: Fund[] = [];
+
+// 60 synthetic rows (> RESULT_LIMIT), all matching "at", for the cap/truncation test.
+export const MANY_FUNDS: Fund[] = Array.from({ length: 60 }, (_, i) => ({
+  id: `m${i}`,
+  name: `Atlas ${String(i).padStart(2, '0')} Fund`,
+  ticker: `AT${String(i).padStart(2, '0')}`,
+  exchange: 'NYSE',
+}));

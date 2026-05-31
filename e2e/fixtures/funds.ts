@@ -36,6 +36,14 @@ export const FUNDS: MockFund[] = [
   { id: 'otc-04', name: 'Cedar OTC Reserve Fund', ticker: 'CDOT', exchange: 'OTC Markets' },
 ];
 
+// 60 rows all matching "at", to exercise the client-side cap + truncation footer.
+export const MANY_FUNDS: MockFund[] = Array.from({ length: 60 }, (_, i) => ({
+  id: `at-${i}`,
+  name: `Atlas ${String(i).padStart(2, '0')} Fund`,
+  ticker: `AT${String(i).padStart(2, '0')}`,
+  exchange: 'NYSE',
+}));
+
 // Mirrors server.js: case-insensitive substring match on name OR ticker.
 export function filterFunds(funds: MockFund[], rawTerm: string | null): MockFund[] {
   if (!rawTerm) {
