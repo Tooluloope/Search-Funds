@@ -16,6 +16,7 @@ export function FundSearch() {
     handleOptionMouseEnter,
     inputRef,
     isOpen,
+    isTruncated,
     listboxId,
     query,
     results,
@@ -23,6 +24,7 @@ export function FundSearch() {
     scrollerRef,
     selectFund,
     status,
+    total,
     trimmedQuery,
   } = useFundAutocomplete();
 
@@ -123,6 +125,13 @@ export function FundSearch() {
               );
             })}
           </div>
+
+          {status === 'complete' && hasResults && isTruncated ? (
+            <div aria-live="polite" className="fund-search__footer" role="status">
+              Showing first {results.length} of {total.toLocaleString()} matches — keep typing to
+              narrow.
+            </div>
+          ) : null}
         </div>
       ) : null}
     </section>

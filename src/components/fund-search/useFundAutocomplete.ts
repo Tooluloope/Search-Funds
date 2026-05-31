@@ -1,12 +1,13 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, FocusEvent, KeyboardEvent, MouseEvent } from 'react';
 import { searchFunds } from './api';
-import { DEBOUNCE_DELAY, MINIMUM_QUERY_LENGTH } from './constants';
+import { DEBOUNCE_DELAY, MINIMUM_QUERY_LENGTH, RESULT_LIMIT } from './constants';
 import type { ActiveIndexUpdate, Fund, RequestStatus } from './types';
 
 export function useFundAutocomplete() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Fund[]>([]);
+  const [total, setTotal] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [status, setStatus] = useState<RequestStatus>('idle');
@@ -23,6 +24,7 @@ export function useFundAutocomplete() {
   const trimmedQuery = query.trim();
   const canSearch = trimmedQuery.length >= MINIMUM_QUERY_LENGTH;
   const hasResults = results.length > 0;
+  const isTruncated = total > results.length;
   const canReopen = canSearch && (hasResults || status !== 'idle');
 
   function setActiveResultIndex(update: ActiveIndexUpdate) {
@@ -53,6 +55,7 @@ export function useFundAutocomplete() {
     if (!canSearch) {
       dismissedRef.current = false;
       setResults([]);
+      setTotal(0);
       setStatus('idle');
       setIsOpen(false);
       setActiveResultIndex(-1);
@@ -61,6 +64,7 @@ export function useFundAutocomplete() {
 
     if (selectedFundRef.current?.name === trimmedQuery) {
       setResults([selectedFundRef.current]);
+      setTotal(1);
       setStatus('complete');
       return undefined;
     }
@@ -71,10 +75,12 @@ export function useFundAutocomplete() {
 
       try {
         const funds = await searchFunds(trimmedQuery, controller.signal);
+        const capped = funds.slice(0, RESULT_LIMIT);
 
-        setResults(funds);
+        setResults(capped);
+        setTotal(funds.length);
         setStatus('complete');
-        setActiveResultIndex(funds.length ? 0 : -1);
+        setActiveResultIndex(capped.length ? 0 : -1);
 
         if (!dismissedRef.current) {
           setIsOpen(true);
@@ -85,6 +91,7 @@ export function useFundAutocomplete() {
         }
 
         setResults([]);
+        setTotal(0);
         setStatus('error');
         setActiveResultIndex(-1);
 
@@ -147,6 +154,7 @@ export function useFundAutocomplete() {
     dismissedRef.current = false;
     setQuery('');
     setResults([]);
+    setTotal(0);
     setIsOpen(false);
     setActiveResultIndex(-1);
     setStatus('idle');
@@ -184,6 +192,7 @@ export function useFundAutocomplete() {
     if (nextTrimmedQuery.length < MINIMUM_QUERY_LENGTH) {
       dismissedRef.current = false;
       setResults([]);
+      setTotal(0);
       setStatus('idle');
       setIsOpen(false);
       setActiveResultIndex(-1);
@@ -202,6 +211,7 @@ export function useFundAutocomplete() {
     }
 
     setResults([]);
+    setTotal(0);
     setStatus('loading');
     setIsOpen(true);
     setActiveResultIndex(-1);
@@ -212,6 +222,7 @@ export function useFundAutocomplete() {
     dismissedRef.current = true;
     setQuery(fund.name);
     setResults([fund]);
+    setTotal(1);
     setIsOpen(false);
     setActiveResultIndex(-1);
     inputRef.current?.focus();
@@ -288,6 +299,7 @@ export function useFundAutocomplete() {
     handleOptionMouseEnter,
     inputRef,
     isOpen,
+    isTruncated,
     listboxId,
     query,
     results,
@@ -295,6 +307,7 @@ export function useFundAutocomplete() {
     scrollerRef,
     selectFund,
     status,
+    total,
     trimmedQuery,
   };
 }
