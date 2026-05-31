@@ -1,0 +1,251 @@
+:root {
+  --primary-text: #000000;
+  --secondary-text: #5e5e5e;
+  --icon-color: #5e5e5e;
+  --hover-color: #e9efff;
+  --surface: #ffffff;
+  --stage: #38548f;
+  --row-border: #dfdfdf;
+  --shadow: 0 13px 24px rgba(17, 24, 39, 0.28);
+  color: var(--primary-text);
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.demo-shell {
+  align-items: flex-start;
+  background: var(--stage);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(96px, 24vh, 322px) 24px 64px;
+}
+
+.fund-search {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  width: min(928px, calc(100vw - 32px));
+}
+
+.fund-search__field {
+  align-items: center;
+  background: var(--surface);
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 48px;
+  height: 55px;
+  width: min(708px, 100%);
+}
+
+.fund-search__field > .fund-search__icon {
+  justify-self: end;
+}
+
+.fund-search__icon {
+  fill: var(--icon-color);
+  height: 28px;
+  width: 28px;
+}
+
+.fund-search__input {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--primary-text);
+  font-size: 26px;
+  height: 100%;
+  letter-spacing: 0;
+  min-width: 0;
+  outline: 0;
+  padding: 0 10px 0 14px;
+}
+
+.fund-search__input::placeholder {
+  color: var(--secondary-text);
+  opacity: 1;
+}
+
+.fund-search__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.fund-search__clear {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--icon-color);
+  cursor: pointer;
+  display: grid;
+  height: 36px;
+  justify-self: center;
+  padding: 0;
+  place-items: center;
+  transition:
+    background-color 120ms ease,
+    transform 120ms ease;
+  width: 36px;
+}
+
+.fund-search__clear:hover,
+.fund-search__clear:focus-visible {
+  background: var(--hover-color);
+}
+
+.fund-search__clear:active {
+  transform: scale(0.94);
+}
+
+.fund-search__results {
+  background: var(--surface);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+  margin-top: 15px;
+  overflow: hidden;
+  padding: 30px 36px 24px 38px;
+  width: 100%;
+}
+
+.fund-search__scroller {
+  max-height: 489px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-color: #c3c3c3 transparent;
+  scrollbar-width: thin;
+}
+
+.fund-search__scroller::-webkit-scrollbar {
+  width: 12px;
+}
+
+.fund-search__scroller::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.fund-search__scroller::-webkit-scrollbar-thumb {
+  background: #c3c3c3;
+  border: 3px solid var(--surface);
+  border-radius: 999px;
+}
+
+.fund-search__row {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(260px, 1fr) minmax(120px, 0.4fr) minmax(160px, 0.5fr);
+  letter-spacing: 0;
+  width: 100%;
+}
+
+.fund-search__row--header {
+  color: var(--secondary-text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 40px;
+  padding: 0 4px 8px;
+}
+
+.fund-search__row--option {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--row-border);
+  color: var(--primary-text);
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1.25;
+  min-height: 54px;
+  padding: 0 4px;
+  text-align: left;
+}
+
+.fund-search__row--option:hover,
+.fund-search__row--option:focus-visible,
+.fund-search__row--option[aria-selected="true"] {
+  background: var(--hover-color);
+  outline: 0;
+}
+
+.fund-search__row--option span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fund-search__row--option mark {
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  padding: 0;
+}
+
+.fund-search__message {
+  border-bottom: 1px solid var(--row-border);
+  color: var(--secondary-text);
+  font-size: 22px;
+  line-height: 1.3;
+  padding: 18px 4px;
+}
+
+@media (max-width: 760px) {
+  .demo-shell {
+    align-items: flex-start;
+    padding: 48px 16px;
+  }
+
+  .fund-search {
+    width: 100%;
+  }
+
+  .fund-search__field {
+    grid-template-columns: 38px minmax(0, 1fr) 44px;
+    height: 50px;
+  }
+
+  .fund-search__input {
+    font-size: 20px;
+  }
+
+  .fund-search__icon {
+    height: 25px;
+    width: 25px;
+  }
+
+  .fund-search__results {
+    padding: 20px 14px 16px;
+  }
+
+  .fund-search__row {
+    gap: 10px;
+    grid-template-columns: minmax(134px, 1fr) minmax(70px, 0.42fr) minmax(96px, 0.56fr);
+  }
+
+  .fund-search__row--header {
+    font-size: 15px;
+    line-height: 30px;
+  }
+
+  .fund-search__row--option {
+    font-size: 17px;
+    min-height: 46px;
+  }
+}
